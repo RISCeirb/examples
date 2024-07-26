@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-07-23 04:27:03 pm
+ * Last Modified: 2024-07-25 03:51:51 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -28,6 +28,7 @@ void main() {
   uint8_t adt_config[1];
   uint8_t adt_temp[2];
   uint8_t adt_id[1];
+  uint32_t adt_dec[3];
     
   while(1) {
     dbg_uart_string(UART0, "ADT7420 ID:", false);
@@ -55,6 +56,19 @@ void main() {
       
       dbg_uart_dump_hex(UART0, adt_temp, 2, false);
     }
+
+    __adt7420_temperature_dec(adt_temp, adt_dec);
+
+    uint8_t str_uart[20];
+    sprintf(str_uart, "ADT DEC0: %d", adt_dec[0]);
+    dbg_uart_string(UART0, str_uart, false);
+
+    sprintf(str_uart, "ADT DEC1: %d", adt_dec[1]);
+    dbg_uart_string(UART0, str_uart, false);
+
+    sprintf(str_uart, "ADT DEC2: %d", adt_dec[2]);
+    dbg_uart_string(UART0, str_uart, false);
+
     wait_cycle(CPU_FREQ);
   }
 }
