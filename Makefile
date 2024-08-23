@@ -32,7 +32,8 @@ include ${LIB_HERD_PATH}/src/boards/${BOARD_CFG}/Makefile.in
 include ${LIB_HERD_PATH}/src/hw/${HW_CFG}/Makefile.in
 
 MAIN_LIST =	empty \
-						adt7420
+						adt7420 \
+						moo
 
 all: ${MAIN_LIST}
 
