@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-08-23 07:54:45 am
+ * Last Modified: 2024-08-25 09:09:00 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -20,17 +20,166 @@
 #define COLOR_LINE  0x0fff
 #define COLOR_RED   0x0006
 #define COLOR_GREEN 0x0060
+#define COLOR_BLUE  0x0600
+#define COLOR_PINK  0x0808
 #define COLOR_GREY  0x0333
+#define COLOR_WHITE 0x0fff
+#define COLOR_BLACK 0x0000
 
 uint32_t moo_lspace = 1;
 uint32_t moo_hspace = 1;
 uint8_t moo_prefix[SPLIT_MAX][100] = {0};
+uint8_t moo_gpio_name[GPIO_N][32][16] = {
+#if (GPIO_N > 0)
+  {
+    GPIOA_PIN0_NAME,
+    GPIOA_PIN1_NAME,
+    GPIOA_PIN2_NAME,
+    GPIOA_PIN3_NAME,
+    GPIOA_PIN4_NAME,
+    GPIOA_PIN5_NAME,
+    GPIOA_PIN6_NAME,
+    GPIOA_PIN7_NAME,
+    GPIOA_PIN8_NAME,
+    GPIOA_PIN9_NAME,
+    GPIOA_PIN10_NAME,
+    GPIOA_PIN11_NAME,
+    GPIOA_PIN12_NAME,
+    GPIOA_PIN13_NAME,
+    GPIOA_PIN14_NAME,
+    GPIOA_PIN15_NAME,
+    GPIOA_PIN16_NAME,
+    GPIOA_PIN17_NAME,
+    GPIOA_PIN18_NAME,
+    GPIOA_PIN19_NAME,
+    GPIOA_PIN20_NAME,
+    GPIOA_PIN21_NAME,
+    GPIOA_PIN22_NAME,
+    GPIOA_PIN23_NAME,
+    GPIOA_PIN24_NAME,
+    GPIOA_PIN25_NAME,
+    GPIOA_PIN26_NAME,
+    GPIOA_PIN27_NAME,
+    GPIOA_PIN28_NAME,
+    GPIOA_PIN29_NAME,
+    GPIOA_PIN30_NAME,
+    GPIOA_PIN31_NAME
+  },
+#endif 
+#if (GPIO_N > 1)
+  {
+    GPIOB_PIN0_NAME,
+    GPIOB_PIN1_NAME,
+    GPIOB_PIN2_NAME,
+    GPIOB_PIN3_NAME,
+    GPIOB_PIN4_NAME,
+    GPIOB_PIN5_NAME,
+    GPIOB_PIN6_NAME,
+    GPIOB_PIN7_NAME,
+    GPIOB_PIN8_NAME,
+    GPIOB_PIN9_NAME,
+    GPIOB_PIN10_NAME,
+    GPIOB_PIN11_NAME,
+    GPIOB_PIN12_NAME,
+    GPIOB_PIN13_NAME,
+    GPIOB_PIN14_NAME,
+    GPIOB_PIN15_NAME,
+    GPIOB_PIN16_NAME,
+    GPIOB_PIN17_NAME,
+    GPIOB_PIN18_NAME,
+    GPIOB_PIN19_NAME,
+    GPIOB_PIN20_NAME,
+    GPIOB_PIN21_NAME,
+    GPIOB_PIN22_NAME,
+    GPIOB_PIN23_NAME,
+    GPIOB_PIN24_NAME,
+    GPIOB_PIN25_NAME,
+    GPIOB_PIN26_NAME,
+    GPIOB_PIN27_NAME,
+    GPIOB_PIN28_NAME,
+    GPIOB_PIN29_NAME,
+    GPIOB_PIN30_NAME,
+    GPIOB_PIN31_NAME
+  },
+#endif 
+#if (GPIO_N > 2)
+  {
+    GPIOC_PIN0_NAME,
+    GPIOC_PIN1_NAME,
+    GPIOC_PIN2_NAME,
+    GPIOC_PIN3_NAME,
+    GPIOC_PIN4_NAME,
+    GPIOC_PIN5_NAME,
+    GPIOC_PIN6_NAME,
+    GPIOC_PIN7_NAME,
+    GPIOC_PIN8_NAME,
+    GPIOC_PIN9_NAME,
+    GPIOC_PIN10_NAME,
+    GPIOC_PIN11_NAME,
+    GPIOC_PIN12_NAME,
+    GPIOC_PIN13_NAME,
+    GPIOC_PIN14_NAME,
+    GPIOC_PIN15_NAME,
+    GPIOC_PIN16_NAME,
+    GPIOC_PIN17_NAME,
+    GPIOC_PIN18_NAME,
+    GPIOC_PIN19_NAME,
+    GPIOC_PIN20_NAME,
+    GPIOC_PIN21_NAME,
+    GPIOC_PIN22_NAME,
+    GPIOC_PIN23_NAME,
+    GPIOC_PIN24_NAME,
+    GPIOC_PIN25_NAME,
+    GPIOC_PIN26_NAME,
+    GPIOC_PIN27_NAME,
+    GPIOC_PIN28_NAME,
+    GPIOC_PIN29_NAME,
+    GPIOC_PIN30_NAME,
+    GPIOC_PIN31_NAME
+  },
+#endif 
+#if (GPIO_N > 3)
+  {
+    GPIOD_PIN0_NAME,
+    GPIOD_PIN1_NAME,
+    GPIOD_PIN2_NAME,
+    GPIOD_PIN3_NAME,
+    GPIOD_PIN4_NAME,
+    GPIOD_PIN5_NAME,
+    GPIOD_PIN6_NAME,
+    GPIOD_PIN7_NAME,
+    GPIOD_PIN8_NAME,
+    GPIOD_PIN9_NAME,
+    GPIOD_PIN10_NAME,
+    GPIOD_PIN11_NAME,
+    GPIOD_PIN12_NAME,
+    GPIOD_PIN13_NAME,
+    GPIOD_PIN14_NAME,
+    GPIOD_PIN15_NAME,
+    GPIOD_PIN16_NAME,
+    GPIOD_PIN17_NAME,
+    GPIOD_PIN18_NAME,
+    GPIOD_PIN19_NAME,
+    GPIOD_PIN20_NAME,
+    GPIOD_PIN21_NAME,
+    GPIOD_PIN22_NAME,
+    GPIOD_PIN23_NAME,
+    GPIOD_PIN24_NAME,
+    GPIOD_PIN25_NAME,
+    GPIOD_PIN26_NAME,
+    GPIOD_PIN27_NAME,
+    GPIOD_PIN28_NAME,
+    GPIOD_PIN29_NAME,
+    GPIOD_PIN30_NAME,
+    GPIOD_PIN31_NAME
+  },
+#endif 
+};
 
 void main() {  
   uart_config(UART_MAIN, UART_ON, UART_D8, UART_PARITY_YES, UART_STOP_ONE, UART_IRQ_RX_NO, UART_IRQ_TX_NO, UART_BAUD_230400);  
   uart_tx_array(UART_MAIN, "\nStart moonitor example ...\n", 28);
   __uart_tx_wait_idle(UART_MAIN); 
-
 
   dbg_uart_string(UART_MAIN, "VGA: Initialize...", false);
 
@@ -40,58 +189,84 @@ void main() {
   DISPLAY0->OFFSET = 0x003f4800;
   DISPLAY0->CONFIG = 0x0000303;  // Enabled, Aligned, Resolution 3 (1080p)
 
-  moo_init((volatile uint16_t*) 0x80000000, 4);
+  dbg_uart_string(UART_MAIN, "GPIO INIT", false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOA->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOB->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOC->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOD->MODE), 8, false);
+
+  moo_init((volatile uint16_t*) 0x80000000, 2);
+
+  dbg_uart_string(UART_MAIN, "GPIO STATE 1", false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOA->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOB->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOC->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOD->MODE), 8, false);
 
   moo_text_line(0);
   moo_text_ascii(0, "a", 0);
   moo_text_ascii(0, "b", 0);
   moo_text_ascii(0, "c", 0);
   moo_text_ascii(0, "d", 0);
-  moo_text_ascii(1, "m", 0);
-  moo_text_ascii(1, "n", 0);
-  moo_text_ascii(1, "o", 0);
-  moo_text_ascii(1, "p", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(1, "OUAIRIDIOT VA COURIR!", 0);
-  moo_text_ascii(2, "[ ]", 0);
-  moo_text_symbol(2, 0, true, COLOR_BACK, COLOR_RED, false);
-  moo_text_symbol(2, 1, false, COLOR_BACK, COLOR_RED, false);
-  moo_text_symbol(2, 2, true, COLOR_BACK, COLOR_RED, false);
-  moo_text_line(2);
-  moo_text_ascii(2, "[", 0);
-  moo_text_symbol(2, 1, false, COLOR_BACK, COLOR_RED, false);
-  moo_text_symbol(2, 2, true, COLOR_BACK, COLOR_RED, false);
-  moo_text_ascii(2, "] RED LED 0", 0);
-  moo_text_line(2);
-  moo_text_ascii(2, "[", 0);
-  moo_text_symbol(2, 1, false, COLOR_BACK, COLOR_GREEN, false);
-  moo_text_symbol(2, 2, true, COLOR_BACK, COLOR_GREEN, false);
-  moo_text_ascii(2, "] GREEN LED 1", 0);
-  moo_text_line(2);
-  moo_text_ascii(2, "[", 0);
-  moo_text_symbol(2, 1, false, COLOR_BACK, COLOR_GREY, false);
-  moo_text_symbol(2, 2, true, COLOR_BACK, COLOR_GREY, false);
-  moo_text_ascii(2, "] GREEN LED 2", 0);
-  
+
+  dbg_uart_string(UART_MAIN, "GPIO STATE 2", false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOA->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOB->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOC->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOD->MODE), 8, false);
+
+  moo_info_init(1, COLOR_BACK, COLOR_FONT, false);
+  moo_info_update(1);
+
+  dbg_uart_string(UART_MAIN, "GPIO STATE 3", false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOA->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOB->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOC->MODE), 8, false);
+  dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOD->MODE), 8, false);
+
+  uint8_t dbg_str[50];
   while (1) {
-    
+    if (gpio_pin_read_in(GPIO_BTN0, GPIO_PIN_BTN0)) {
+      gpio_pin_inv(GPIO_LED0, GPIO_PIN_LED0);
+    }
+    if (gpio_pin_read_in(GPIO_BTN1, GPIO_PIN_BTN1)) {
+      gpio_pin_inv(GPIO_LED1, GPIO_PIN_LED1);
+    }  
+
+    gpio_pin_write(GPIO_LED2, GPIO_PIN_LED2, gpio_pin_read_in(GPIO_SW2, GPIO_PIN_SW2));
+    gpio_pin_write(GPIO_LED3, GPIO_PIN_LED3, gpio_pin_read_in(GPIO_SW3, GPIO_PIN_SW3)); 
+
+    wait_cycle(500000);
+    moo_info_update(1);
+
+    dbg_uart_string(UART_MAIN, "GPIO STATE LOOP", false);
+    dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOA->MODE), 8, false);
+    dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOB->MODE), 8, false);
+    dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOC->MODE), 8, false);
+    dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &(GPIOD->MODE), 8, false);
+    for (uint32_t g = 1; g < GPIO_N; g = g + 1) {
+      dbg_uart_dump_hex(UART_MAIN, (uint8_t *) &GPIO_LIST[g]->MODE, 8, false);
+      for (uint32_t p = 0; p < 32; p = p + 1) {
+        sprintf(dbg_str, "vsim g%dp%d %d", g, p,GPIO_LIST[g]->MODE[0]);
+        dbg_uart_string(UART_MAIN, dbg_str, false);
+        sprintf(dbg_str, "vsim g%dp%d %d", g, p,GPIO_LIST[g]->MODE[1]);
+        dbg_uart_string(UART_MAIN, dbg_str, false);
+        sprintf(dbg_str, "vsim g%dp%d %d", g, p,GPIO_LIST[g]->MODE[p/16]);
+        dbg_uart_string(UART_MAIN, dbg_str, false);
+        sprintf(dbg_str, "vsimp g%dp%d %d", g, p, gpio_pin_read_mode((s_GPIO *) GPIO_LIST[g], p));
+        dbg_uart_string(UART_MAIN, dbg_str, false);
+      }
+    }
+
+    moo_text_line(0);
+    moo_text_ascii(0, "New line here !", 0);
   }
 }
 
 void moo_init(volatile uint16_t* frame_buffer, uint8_t nsplit) {
-  uint8_t dbg_str[50];
-
-  dbg_uart_string(UART_MAIN, "start init", false);
   for (uint32_t px = 0; px < 1920 * 1080; px = px + 1) {
     frame_buffer[px] = COLOR_BACK;
   }
-
-  dbg_uart_string(UART_MAIN, "lock 1", false);
 
   uint32_t lsplit = (1920 - ((nsplit - 1) * 2)) / nsplit;
 
@@ -104,24 +279,16 @@ void moo_init(volatile uint16_t* frame_buffer, uint8_t nsplit) {
     FRAME_split[s].hoffset = 0;
     FRAME_split[s].buffer = (volatile uint16_t *) frame_buffer;
     FRAME_split[s].wptr = (1920 * moo_hspace) + s * (lsplit + 2) + moo_lspace;
-
-    sprintf(dbg_str, "wptr: %d.", FRAME_split[s].wptr);
-    dbg_uart_string(UART_MAIN, dbg_str, false);
     
     strcpy(moo_prefix[s],">:");
   }
 
-  dbg_uart_string(UART_MAIN, "split ?", false);
   if (nsplit > 1) {
-    dbg_uart_string(UART_MAIN, "start line", false);
     for (uint32_t l = 0; l < 1080; l = l + 1) {
       uint32_t px = 0;
 
       for (uint32_t s = 0; s < (nsplit - 1); s = s + 1) {
         px = px + lsplit;
-
-        sprintf(dbg_str, "px: %d.", (l * 1920 + px + 0));
-        dbg_uart_string(UART_MAIN, dbg_str, false);
 
         frame_buffer[l * 1920 + px + 0] = COLOR_LINE;
         frame_buffer[l * 1920 + px + 1] = COLOR_LINE;
@@ -135,7 +302,7 @@ void moo_text_ascii(uint8_t split, uint8_t *text, uint32_t size) {
   uint32_t c = 0;
 
   while ((c < size) || ((size == 0) && (text[c] != '\0'))) {
-    FONT16_display (&FRAME_split[split], (uint8_t *) FONT16_ASCII[text[c]], COLOR_BACK, COLOR_FONT, false);
+    FONT16_display (&FRAME_split[split], (uint8_t *) FONT16_ASCII[text[c]], COLOR_BACK, COLOR_FONT, true);
     FONT16_separator (&FRAME_split[split], COLOR_BACK, false);
     c = c + 1;
 
@@ -147,6 +314,32 @@ void moo_text_ascii(uint8_t split, uint8_t *text, uint32_t size) {
 
 void moo_text_line(uint8_t split) {
   FRAME_split[split].wptr = ((FRAME_split[split].wptr / FRAME_split[split].lfull) + 16 + moo_hspace) * FRAME_split[split].lfull + FRAME_split[split].loffset + moo_lspace;
+  
+
+//  uint32_t hnum = (FRAME_split[split].wptr / FRAME_split[split].lfull);
+//
+//  if ((hnum + (FONT16_HEIGTH + 1)) > FRAME_split[split].hfull) {
+//    FRAME_split[split].wptr = ((FRAME_split[split].wptr / FRAME_split[split].lfull) + 16 + moo_hspace) * FRAME_split[split].lfull + FRAME_split[split].loffset + moo_lspace;
+//  } else {
+//    FRAME_split[split].wptr = ((FRAME_split[split].wptr / FRAME_split[split].lfull) + 16 + moo_hspace) * FRAME_split[split].lfull + FRAME_split[split].loffset + moo_lspace;
+//  }
+//
+//  uint32_t hreset;
+//
+//  if (((FRAME_split[split].wptr / FRAME_split[split].lfull) + 3 * (FONT16_HEIGTH + 1)) > FRAME_split[split].hfull) {
+//    hreset :=
+//  } else {
+//
+//  }
+//
+//  for (uint32_t h = 0; h < 136; h = h + 1) {
+//    FRAME_split[split].wptr = ((FRAME_split[split].hoffset + h) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + 0));
+//
+//    for (uint32_t l = 0; l < 288; l = l + 1) {
+//      FRAME_split[split].buffer[FRAME_split[split].wptr + l] = COLOR_WHITE;
+//    }
+//  }
+  
   moo_text_ascii(split, moo_prefix[split], 0);
 }
 
@@ -159,6 +352,94 @@ void moo_text_symbol(uint8_t split, uint8_t num, bool use_sep, uint16_t color_ba
   if (((FRAME_split[split].wptr % FRAME_split[split].lfull) + 9) > ((split + 1) * (FRAME_split[split].lsplit + 2))) {
     FRAME_split[split].wptr = ((FRAME_split[split].wptr / FRAME_split[split].lfull) + 16 + moo_hspace) * FRAME_split[split].lfull + FRAME_split[split].loffset + moo_lspace;
   }    
+}
+
+
+void moo_info_init(uint8_t split, uint16_t color_back, uint16_t color_font, bool over_back) {
+  strcpy(moo_prefix[split], "");
+
+  // Line 0: LOGO  
+  for (uint32_t h = 0; h < 136; h = h + 1) {
+    FRAME_split[split].wptr = ((FRAME_split[split].hoffset + h) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + 0));
+
+    for (uint32_t l = 0; l < 288; l = l + 1) {
+      FRAME_split[split].buffer[FRAME_split[split].wptr + l] = COLOR_WHITE;
+    }
+  }
+
+  // Line 0: INFO
+  FRAME_split[split].wptr = ((FRAME_split[split].hoffset + ((FONT16_HEIGTH + 1) * 0)) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + 1) + 288);
+  moo_text_ascii(split, "BOARD: ", 0);
+  moo_text_ascii(split, BOARD_NAME, 16);
+
+  FRAME_split[split].wptr = ((FRAME_split[split].hoffset + ((FONT16_HEIGTH + 1) * 1)) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + 1) + 288);
+  moo_text_ascii(split, "HW: ", 0);
+  moo_text_ascii(split, HW_NAME, 16);
+
+  FRAME_split[split].wptr = ((FRAME_split[split].hoffset + ((FONT16_HEIGTH + 1) * 2)) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + 1) + 288);
+  moo_text_ascii(split, "DATE: ", 0);
+  moo_text_ascii(split, __DATE__, 11);
+  moo_text_ascii(split, " ", 0);
+  moo_text_ascii(split, __TIME__, 8);
+
+  // Line 10
+  for (uint32_t g = 0; g < GPIO_N; g = g + 1) {
+    for (uint32_t p = 0; p < 32; p = p + 1) {
+      FRAME_split[split].wptr = ((FRAME_split[split].hoffset + ((FONT16_HEIGTH + 1) * (p + 10))) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + (27 * g)));
+
+      moo_text_ascii(split, "[", 0);
+      moo_text_symbol(split, 1, false, COLOR_BACK, COLOR_GREY, false);
+      moo_text_symbol(split, 2, true, COLOR_BACK, COLOR_GREY, false);
+      moo_text_ascii(split, "] ", 0);
+      uint8_t pin_mode[5];
+      switch (gpio_pin_read_mode((s_GPIO *) GPIO_LIST[g], p)) {
+        case GPIO_IN:
+          strcpy(pin_mode, "IN  ");
+          break;
+        case GPIO_OUT:
+          strcpy(pin_mode, "OUT ");
+          break;
+        default:
+          strcpy(pin_mode, "XXX ");
+      }
+      moo_text_ascii(split, pin_mode, 4);
+      moo_text_ascii(split, (uint8_t *) GPIO_PIN_NAME[g][p], 16);
+    }
+  }
+}
+
+void moo_info_update(uint8_t split) {
+  // Line 10
+  for (uint32_t g = 0; g < GPIO_N; g = g + 1) {
+    for (uint32_t p = 0; p < 32; p = p + 1) {
+      FRAME_split[split].wptr = ((FRAME_split[split].hoffset + ((FONT16_HEIGTH + 1) * (p + 10))) * FRAME_split[split].lfull) + FRAME_split[split].loffset + ((FONT16_LENGTH + 1) * (1 + (27 * g)));
+
+      // COLOR
+      FRAME_split[split].wptr = FRAME_split[split].wptr + (FONT16_LENGTH + 1) * 1;
+      if (gpio_pin_read((s_GPIO *) GPIO_LIST[g], p)) {
+        moo_text_symbol(split, 1, false, COLOR_BACK, COLOR_GREEN, false);
+        moo_text_symbol(split, 2, true, COLOR_BACK, COLOR_GREEN, false);
+      } else {
+        moo_text_symbol(split, 1, false, COLOR_BACK, COLOR_GREY, false);
+        moo_text_symbol(split, 2, true, COLOR_BACK, COLOR_GREY, false);
+      }
+
+      // MODE
+      FRAME_split[split].wptr = FRAME_split[split].wptr + (FONT16_LENGTH + 1) * 2;
+      uint8_t pin_mode[5];
+      switch (gpio_pin_read_mode((s_GPIO *) GPIO_LIST[g], p)) {
+        case GPIO_IN:
+          strcpy(pin_mode, "IN  ");
+          break;
+        case GPIO_OUT:
+          strcpy(pin_mode, "OUT ");
+          break;
+        default:
+          strcpy(pin_mode, "XXX ");
+      }
+      moo_text_ascii(split, pin_mode, 4);
+    }
+  }
 }
 
 s_FRAME FRAME_1080p = {
@@ -2823,9 +3104,9 @@ void FONT16_display (s_FRAME *frame, uint8_t *symbol, uint16_t color_back, uint1
   uint32_t w = frame->wptr;
 
 
-  uint8_t dbg_str[50];
-  sprintf(dbg_str, "wpx: %d.", w);
-  dbg_uart_string(UART_MAIN, dbg_str, false);
+//  uint8_t dbg_str[50];
+//  sprintf(dbg_str, "wpx: %d.", w);
+//  dbg_uart_string(UART_MAIN, dbg_str, false);
 
   for (uint32_t h = 0; h < 16; h = h + 1) {
     uint8_t pattern = symbol[h];

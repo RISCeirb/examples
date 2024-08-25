@@ -42,6 +42,7 @@ lib-herd: build-dir
 	cp ${LIB_HERD_PATH}/lib/${BOARD_CFG}/${HW_CFG}/lib-herd.a ${LIB_PATH}
 
 elf: lib-herd
+	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/boards/${BOARD_CFG}/board.c -o ${OBJ_PATH}/board.o
 	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/boards/${BOARD_CFG}/start.S -o ${OBJ_PATH}/start.o
 	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/boards/${BOARD_CFG}/init.c -o ${OBJ_PATH}/init.o
 

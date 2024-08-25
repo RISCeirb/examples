@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-08-23 07:51:49 am
+ * Last Modified: 2024-08-24 10:13:02 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -25,12 +25,17 @@
 
 #define SPLIT_MAX 4
 
+#define FONT16_LENGTH 8
+#define FONT16_HEIGTH 16
+
 void main();
 
 void moo_init(volatile uint16_t* frame_buffer, uint8_t nsplit);
 void moo_text_line(uint8_t split);
 void moo_text_ascii(uint8_t split, uint8_t *text, uint32_t size);
 void moo_text_symbol(uint8_t split, uint8_t num, bool use_sep, uint16_t color_back, uint16_t color_symbol, bool over_back);
+void moo_info_init(uint8_t split, uint16_t color_back, uint16_t color_font, bool over_back);
+void moo_info_update(uint8_t split);
 
 typedef struct {
   uint32_t lfull;
