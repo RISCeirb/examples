@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-08-28 04:44:19 pm
+ * Last Modified: 2024-08-29 10:31:47 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -201,19 +201,23 @@ void main() {
 //  dbg_uart_string(UART_MAIN, dbg_str, false);
 
   while (1) {
+#if (BOARD_BTN_N >= 2)
     if (gpio_pin_read_in(GPIO_BTN0, GPIO_PIN_BTN0)) {
       gpio_pin_inv(GPIO_LED0, GPIO_PIN_LED0);
     }
     if (gpio_pin_read_in(GPIO_BTN1, GPIO_PIN_BTN1)) {
       gpio_pin_inv(GPIO_LED1, GPIO_PIN_LED1);
     }  
-
+#endif
+#if (BOARD_SW_N >= 4)
     gpio_pin_write(GPIO_LED2, GPIO_PIN_LED2, gpio_pin_read_in(GPIO_SW2, GPIO_PIN_SW2));
     gpio_pin_write(GPIO_LED3, GPIO_PIN_LED3, gpio_pin_read_in(GPIO_SW3, GPIO_PIN_SW3)); 
+#endif
 
     wait_cycle(CPU_FREQ * 1);
     moo_info_update(1);
 
+#if (BOARD_I2C_N >= 2)
     moo_text_line(0, true, true);
     moo_text_ascii(0, "Temperature: ", 0, COLOR_FONT);
     adt_error = adt7420_read_temperature(I2C0, 0x3, adt_temp);
@@ -239,7 +243,8 @@ void main() {
 
       moo_text_ascii(0, adt_str, 0, adt_color);
       moo_text_ascii(0, "C", 0, COLOR_FONT);
-    }    
+    }   
+#endif 
   }
 }
 
