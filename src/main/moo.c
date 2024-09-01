@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-08-29 10:31:47 am
+ * Last Modified: 2024-09-01 08:31:33 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -185,6 +185,18 @@ void main() {
   uint8_t adt_str[16];
   uint16_t adt_color;
 
+  hdc1080_init(I2C1);
+  uint32_t hdc_wait = (CPU_FREQ/1000000)* HDC1080_CONVTIME_14BIT_US;
+  uint8_t hdc_meas[4];
+  uint32_t hdc_dec_tmp[3];
+  uint32_t hdc_dec_hum;
+  uint8_t hdc_error;
+  uint8_t hdc_str[16];
+  uint16_t hdc_color;
+
+  hdc1080_write_config(I2C1, HDC1080_HRES_8BIT, HDC1080_TRES_11BIT, HDC1080_MODE_BOTH, HDC1080_HEAT_OFF, HDC1080_RST_OFF);
+  hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+
   moo_init((volatile uint16_t*) 0x80000000, 2);
 
   moo_text_line(0, true, true);
@@ -217,9 +229,9 @@ void main() {
     wait_cycle(CPU_FREQ * 1);
     moo_info_update(1);
 
-#if (BOARD_I2C_N >= 2)
+#if (BOARD_I2C_N >= 1)
     moo_text_line(0, true, true);
-    moo_text_ascii(0, "Temperature: ", 0, COLOR_FONT);
+    moo_text_ascii(0, "Temperature (ADT7420): ", 0, COLOR_FONT);
     adt_error = adt7420_read_temperature(I2C0, 0x3, adt_temp);
     if (!adt_error) {
       __adt7420_temperature_dec(adt_temp, adt_dec);
@@ -243,6 +255,46 @@ void main() {
 
       moo_text_ascii(0, adt_str, 0, adt_color);
       moo_text_ascii(0, "C", 0, COLOR_FONT);
+    }   
+#endif 
+
+#if (BOARD_I2C_N >= 2)
+    hdc_error = hdc1080_read_measure(I2C1, hdc_meas, hdc_wait);
+    if (!hdc_error) {
+      moo_text_line(0, true, true);
+      moo_text_ascii(0, "Temperature (HDC1080): ", 0, COLOR_FONT);
+      __hdc1080_temperature_dec(hdc_meas, hdc_dec_tmp);
+
+      if (hdc_dec_tmp[0]) {
+        sprintf(hdc_str, "-%d.0", hdc_dec_tmp[1]);
+      } else {
+        sprintf(hdc_str, "+%d.0", hdc_dec_tmp[1]);
+      }      
+
+      if (hdc_dec_tmp[1] > 30) {
+        hdc_color = COLOR_RED;
+      } else if (hdc_dec_tmp[1] > 20) {
+        hdc_color = COLOR_ORANGE;
+      } else if (hdc_dec_tmp[1] > 10) {
+        hdc_color = COLOR_GREEN;
+      } else if (hdc_dec_tmp[1] > 0) {
+        hdc_color = COLOR_SKY;
+      } else {
+        hdc_color = COLOR_BLUE;
+      }
+
+      moo_text_ascii(0, hdc_str, 0, hdc_color);
+      moo_text_ascii(0, "C", 0, COLOR_FONT);
+
+      moo_text_line(0, true, true);
+      moo_text_ascii(0, "Humidity (HDC1080): ", 0, COLOR_FONT);
+      __hdc1080_humidity_dec(hdc_meas, &hdc_dec_hum);
+      sprintf(hdc_str, "%d%%", hdc_dec_hum);
+      moo_text_ascii(0, hdc_str, 0, COLOR_SKY);      
+    } else {
+      hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+//      sprintf(dbg_str, "NEW CALIB, cycle: %d", wait);
+//      dbg_uart_string(UART_MAIN, dbg_str, false);
     }   
 #endif 
   }
