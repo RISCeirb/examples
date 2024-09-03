@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-09-01 08:31:33 pm
+ * Last Modified: 2024-09-03 04:41:36 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -178,13 +178,69 @@ void main() {
   DISPLAY0->OFFSET = 0x003f4800;
   DISPLAY0->CONFIG = 0x00000303;  // Resolution 3 (1080p), Aligned, Enabled
 
+  moo_init((volatile uint16_t*) 0x80000000, 2);
+
+  moo_text_line(0, true, true);
+  moo_text_ascii(0, "a", 0, COLOR_FONT);
+  moo_text_ascii(0, "b", 0, COLOR_FONT);
+  moo_text_ascii(0, "c", 0, COLOR_FONT);
+  moo_text_ascii(0, "d", 0, COLOR_FONT);
+
+  moo_info_init(1, COLOR_BACK, COLOR_FONT, false);
+  moo_info_update(1);
+
+#if (BOARD_I2C_N >= 1)
+  i2c_config(I2C0, I2C_ON, I2C_IRQ_OFF, I2C_IRQ_IDLE_OFF, I2C_IRQ_READ_NO, I2C_BAUD_100K, 0x00);
+
+  uint8_t i2c0_scan[16];
+  uint8_t i2c0_str[100];
+  uint8_t i2c0_cnt = 0;
+
+  i2c_scan_array(I2C0, i2c0_scan);
+
+  for (uint32_t b = 0; b < 16; b = b + 1) {
+    for (uint32_t b8 = 0; b8 < 8; b8 = b8 + 1) {
+      if ((i2c0_scan[b] >> b8) & 0b1) {
+        sprintf(i2c0_str, "I2C0 target 0x%02x", i2c0_cnt);
+        moo_text_line(0, true, true);
+        moo_text_ascii(0, i2c0_str, 0, COLOR_FONT);
+      }
+      i2c0_cnt = i2c0_cnt + 1;
+    }
+  }
+#endif
+
+#if (BOARD_I2C_N >= 2)
+  i2c_config(I2C1, I2C_ON, I2C_IRQ_OFF, I2C_IRQ_IDLE_OFF, I2C_IRQ_READ_NO, I2C_BAUD_100K, 0x00);
+
+  uint8_t i2c1_scan[16];
+  uint8_t i2c1_str[100];
+  uint8_t i2c1_cnt = 0;
+
+  i2c_scan_array(I2C1, i2c1_scan);
+
+  for (uint32_t b = 0; b < 16; b = b + 1) {
+    for (uint32_t b8 = 0; b8 < 8; b8 = b8 + 1) {
+      if ((i2c1_scan[b] >> b8) & 0b1) {
+        sprintf(i2c1_str, "I2C1 target 0x%02x", i2c1_cnt);
+        moo_text_line(0, true, true);
+        moo_text_ascii(0, i2c1_str, 0, COLOR_FONT);
+      }
+      i2c1_cnt = i2c1_cnt + 1;
+    }
+  }
+#endif
+
+#if (BOARD_I2C_N >= 1)
   adt7420_init(I2C0, 0x3);
   uint8_t adt_temp[2];
   uint32_t adt_dec[3];
   uint8_t adt_error;
   uint8_t adt_str[16];
   uint16_t adt_color;
+#endif
 
+#if (BOARD_I2C_N >= 2)
   hdc1080_init(I2C1);
   uint32_t hdc_wait = (CPU_FREQ/1000000)* HDC1080_CONVTIME_14BIT_US;
   uint8_t hdc_meas[4];
@@ -196,17 +252,8 @@ void main() {
 
   hdc1080_write_config(I2C1, HDC1080_HRES_8BIT, HDC1080_TRES_11BIT, HDC1080_MODE_BOTH, HDC1080_HEAT_OFF, HDC1080_RST_OFF);
   hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+#endif
 
-  moo_init((volatile uint16_t*) 0x80000000, 2);
-
-  moo_text_line(0, true, true);
-  moo_text_ascii(0, "a", 0, COLOR_FONT);
-  moo_text_ascii(0, "b", 0, COLOR_FONT);
-  moo_text_ascii(0, "c", 0, COLOR_FONT);
-  moo_text_ascii(0, "d", 0, COLOR_FONT);
-
-  moo_info_init(1, COLOR_BACK, COLOR_FONT, false);
-  moo_info_update(1);
 
 //  uint8_t dbg_str[100];
 //  sprintf(dbg_str, "h: %d", hnum);
@@ -1456,16 +1503,16 @@ const uint8_t FONT16_ASCII[256][16] = {
   { // 52: 4
     0b00000000,
     0b00000000,
-    0b00001000,
-    0b00011000,
-    0b00101000,
-    0b01001000,
-    0b01001000,
-    0b10001000,
+    0b00001100,
+    0b00011100,
+    0b00101100,
+    0b01001100,
+    0b01001100,
+    0b10001100,
     0b11111110,
-    0b00001000,
-    0b00001000,
-    0b00001000,
+    0b00001100,
+    0b00001100,
+    0b00001100,
     0b00000000,
     0b00000000,
     0b00000000,
@@ -2635,7 +2682,7 @@ const uint8_t FONT16_ASCII[256][16] = {
     0b11000011,
     0b11000011,
     0b01100011,
-    0b00011101,
+    0b00111101,
     0b00000000,
     0b00000000,
     0b00000000,
