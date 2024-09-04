@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-09-03 04:41:36 pm
+ * Last Modified: 2024-09-04 11:32:57 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -250,8 +250,14 @@ void main() {
   uint8_t hdc_str[16];
   uint16_t hdc_color;
 
-  hdc1080_write_config(I2C1, HDC1080_HRES_8BIT, HDC1080_TRES_11BIT, HDC1080_MODE_BOTH, HDC1080_HEAT_OFF, HDC1080_RST_OFF);
+  hdc1080_write_config(I2C1, HDC1080_HRES_14BIT, HDC1080_TRES_14BIT, HDC1080_MODE_BOTH, HDC1080_HEAT_OFF, HDC1080_RST_OFF);
   hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+
+  uint8_t tcn_temp[2];
+  uint32_t tcn_dec[3];
+  uint8_t tcn_error;
+  uint8_t tcn_str[16];
+  uint16_t tcn_color;
 #endif
 
 
@@ -342,7 +348,38 @@ void main() {
       hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
 //      sprintf(dbg_str, "NEW CALIB, cycle: %d", wait);
 //      dbg_uart_string(UART_MAIN, dbg_str, false);
-    }   
+    }  
+
+    tcn_error = tcn75a_read_temperature(I2C1, 0b111, tcn_temp);
+    if (!tcn_error) {
+      moo_text_line(0, true, true);
+      moo_text_ascii(0, "Temperature (TCN75A): ", 0, COLOR_FONT);
+      __tcn75a_temperature_dec(tcn_temp, tcn_dec);
+
+      if (tcn_dec[0]) {
+        sprintf(tcn_str, "-%d.0", tcn_dec[1]);
+      } else {
+        sprintf(tcn_str, "+%d.0", tcn_dec[1]);
+      }      
+
+      if (tcn_dec[1] > 30) {
+        tcn_color = COLOR_RED;
+      } else if (tcn_dec[1] > 20) {
+        tcn_color = COLOR_ORANGE;
+      } else if (tcn_dec[1] > 10) {
+        tcn_color = COLOR_GREEN;
+      } else if (tcn_dec[1] > 0) {
+        tcn_color = COLOR_SKY;
+      } else {
+        tcn_color = COLOR_BLUE;
+      }
+
+      moo_text_ascii(0, tcn_str, 0, tcn_color);
+      moo_text_ascii(0, "C", 0, COLOR_FONT);    
+    } else {
+      moo_text_line(0, true, true);
+      moo_text_ascii(0, "No response (TCN75A).", 0, COLOR_FONT);
+    } 
 #endif 
   }
 }
