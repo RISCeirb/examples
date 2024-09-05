@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-07-23 04:05:09 pm
+ * Last Modified: 2024-09-05 08:57:31 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -13,8 +13,8 @@
  */
 
 
-#ifndef EMPTY_H 
-#define EMPTY_H
+#ifndef EXAMPLE_EMPTY_H 
+#define EXAMPLE_EMPTY_H
 
 #include <stdint.h>
 #include <stdbool.h>
