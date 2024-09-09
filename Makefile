@@ -33,7 +33,8 @@ include ${LIB_HERD_PATH}/src/hw/${HW_CFG}/Makefile.in
 
 MAIN_LIST =	empty \
 						adt7420 \
-						meuh
+						meuh \
+						scan7s
 
 all: ${MAIN_LIST}
 
