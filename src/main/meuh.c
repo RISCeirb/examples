@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-09-05 10:52:06 am
+ * Last Modified: 2024-09-16 11:03:18 am
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -33,10 +33,7 @@ void main() {
   meuh_init((volatile uint16_t*) 0x80000000, 2);
 
   meuh_text_line(0, true, true);
-  meuh_text_ascii(0, "a", 0, MEUH_COLOR_FONT);
-  meuh_text_ascii(0, "b", 0, MEUH_COLOR_FONT);
-  meuh_text_ascii(0, "c", 0, MEUH_COLOR_FONT);
-  meuh_text_ascii(0, "d", 0, MEUH_COLOR_FONT);
+  meuh_text_ascii(0, "Start meuhnitor example ...", 0, MEUH_COLOR_FONT);
 
   meuh_info_init(1, MEUH_COLOR_BACK, MEUH_COLOR_FONT, false);
   meuh_info_update(1);
@@ -197,9 +194,9 @@ void main() {
       sprintf(hdc_str, "%d%%", hdc_dec_hum);
       meuh_text_ascii(0, hdc_str, 0, COLOR_SKY);      
     } else {
-      hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
-//      sprintf(dbg_str, "NEW CALIB, cycle: %d", wait);
-//      dbg_uart_string(UART_MAIN, dbg_str, false);
+//      hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+      meuh_text_line(0, true, true);
+      meuh_text_ascii(0, "No response (HDC1080).", 0, MEUH_COLOR_FONT);
     }  
 
     tcn_error = tcn75a_read_temperature(I2C1, 0b111, tcn_temp);
