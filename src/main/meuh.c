@@ -3,7 +3,7 @@
  * Created Date: 2023-03-31 02:58:56 pm
  * Author: Mathieu Escouteloup
  * -----
- * Last Modified: 2024-09-16 11:03:18 am
+ * Last Modified: 2024-09-17 04:41:09 pm
  * Modified By: Mathieu Escouteloup
  * -----
  * License: See LICENSE.md
@@ -81,6 +81,7 @@ void main() {
 #endif
 
 #if (BOARD_I2C_N >= 1)
+#ifdef I2C0_ADT7420
   adt7420_init(I2C0, 0x3);
   uint8_t adt_temp[2];
   uint32_t adt_dec[3];
@@ -88,8 +89,10 @@ void main() {
   uint8_t adt_str[16];
   uint16_t adt_color;
 #endif
+#endif
 
 #if (BOARD_I2C_N >= 2)
+#ifdef I2C1_HDC1080
   hdc1080_init(I2C1);
   uint32_t hdc_wait = (CPU_FREQ/1000000)* HDC1080_CONVTIME_14BIT_US;
   uint8_t hdc_meas[4];
@@ -101,12 +104,14 @@ void main() {
 
   hdc1080_write_config(I2C1, HDC1080_HRES_14BIT, HDC1080_TRES_14BIT, HDC1080_MODE_BOTH, HDC1080_HEAT_OFF, HDC1080_RST_OFF);
   hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
-
+#endif
+#ifdef I2C1_TCN75A
   uint8_t tcn_temp[2];
   uint32_t tcn_dec[3];
   uint8_t tcn_error;
   uint8_t tcn_str[16];
   uint16_t tcn_color;
+#endif
 #endif
 
 
@@ -132,6 +137,7 @@ void main() {
     meuh_info_update(1);
 
 #if (BOARD_I2C_N >= 1)
+#ifdef I2C0_ADT7420
     meuh_text_line(0, true, true);
     meuh_text_ascii(0, "Temperature (ADT7420): ", 0, MEUH_COLOR_FONT);
     adt_error = adt7420_read_temperature(I2C0, 0x3, adt_temp);
@@ -158,9 +164,11 @@ void main() {
       meuh_text_ascii(0, adt_str, 0, adt_color);
       meuh_text_ascii(0, "C", 0, MEUH_COLOR_FONT);
     }   
+#endif
 #endif 
 
 #if (BOARD_I2C_N >= 2)
+#ifdef I2C1_HDC1080
     hdc_error = hdc1080_read_measure(I2C1, hdc_meas, hdc_wait);
     if (!hdc_error) {
       meuh_text_line(0, true, true);
@@ -194,11 +202,12 @@ void main() {
       sprintf(hdc_str, "%d%%", hdc_dec_hum);
       meuh_text_ascii(0, hdc_str, 0, COLOR_SKY);      
     } else {
-//      hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
       meuh_text_line(0, true, true);
       meuh_text_ascii(0, "No response (HDC1080).", 0, MEUH_COLOR_FONT);
-    }  
-
+      hdc_wait = hdc1080_calib_measure(I2C1, hdc_wait, 1000, hdc_meas);
+    } 
+#endif 
+#ifdef I2C1_TCN75A
     tcn_error = tcn75a_read_temperature(I2C1, 0b111, tcn_temp);
     if (!tcn_error) {
       meuh_text_line(0, true, true);
@@ -229,6 +238,7 @@ void main() {
       meuh_text_line(0, true, true);
       meuh_text_ascii(0, "No response (TCN75A).", 0, MEUH_COLOR_FONT);
     } 
+#endif
 #endif 
   }
 }
