@@ -35,7 +35,8 @@ MAIN_LIST =	empty \
 						adt7420 \
 						eth \
 						meuh \
-						scan7s
+						scan7s \
+						advtimer
 
 all: ${MAIN_LIST}
 
