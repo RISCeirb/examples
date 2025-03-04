@@ -52,7 +52,7 @@ ${MAIN_LIST}: elf
 	${CC} ${CFLAGS} -c src/main/$@.c -o ${OBJ_PATH}/main.o
 	${LD} ${LDFLAGS} ${OBJ_PATH}/*.o -o ${ELF_PATH}/$@_${SW_CFG}.elf ${LDLIB}
 	make hex-boot TOP_NAME=$@_${SW_CFG}
-	make hex-irom TOP_NAME=$@_${SW_CFG}
+	make hex-prom TOP_NAME=$@_${SW_CFG}
 	make elf-lst TOP_NAME=$@_${SW_CFG}
 
 build-dir:
