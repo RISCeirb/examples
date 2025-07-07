@@ -36,7 +36,8 @@ MAIN_LIST =	empty \
 						eth \
 						meuh \
 						scan7s \
-						advtimer
+						advtimer \
+						rorng
 
 all: ${MAIN_LIST}
 
