@@ -1,35 +1,36 @@
 PRJ_PATH = $(shell pwd)
 
 TOOLCHAIN = ${HERD_TOOLCHAIN}
-BOARD_CFG = SIM
-HW_CFG = WAESP32AU1V010
-SW_CFG = 0
+HW_DES = WAESP32AU1V010
+HW_NUM = 0
+HW_SYS = SIM
+SW_NAME = bare
+SW_NUM = 0
 
-LIB_PATH = ${PRJ_PATH}/lib/${BOARD_CFG}/${HW_CFG}
-OBJ_PATH = ${PRJ_PATH}/obj/${BOARD_CFG}/${HW_CFG}
-ELF_PATH = ${PRJ_PATH}/elf/${BOARD_CFG}/${HW_CFG}
-HEX_PATH = ${PRJ_PATH}/hex/${BOARD_CFG}/${HW_CFG}
-LST_PATH = ${PRJ_PATH}/lst/${BOARD_CFG}/${HW_CFG}
+HW_PATH = ${HW_DES}/${HW_NUM}/${HW_SYS}
+LIB_PATH = ${PRJ_PATH}/lib/${HW_PATH}
+OBJ_PATH = ${PRJ_PATH}/obj/${HW_PATH}
+ELF_PATH = ${PRJ_PATH}/elf/${HW_PATH}
+HEX_PATH = ${PRJ_PATH}/hex/${HW_PATH}
+LST_PATH = ${PRJ_PATH}/lst/${HW_PATH}
 
-LIB_HERD_PATH = ../lib-herd
-LIB_HERD_INCLUDE += -I${LIB_HERD_PATH}/src/board/
-LIB_HERD_INCLUDE += -I${LIB_HERD_PATH}/src/hw/
-LIB_HERD_INCLUDE += -I${LIB_HERD_PATH}/src/
+HAL_PATH = ${PRJ_PATH}/../HAL
+HAL_INCLUDE += -I${HAL_PATH}/src/hw/${HW_PATH}/
+HAL_INCLUDE += -I${HAL_PATH}/src/
 
 CC = ${TOOLCHAIN}-gcc
 AR = ${TOOLCHAIN}-ar
 LD = ${TOOLCHAIN}-gcc
 CFLAGS = -O3 -nostartfiles -fstrict-volatile-bitfields -ffunction-sections -fdata-sections 
 CFLAGS += -Woverflow
-CFLAGS += -DHW_${HW_CFG} -DBOARD_${BOARD_CFG} ${LIB_HERD_INCLUDE}
-LDFLAGS = -nostartfiles -T ${LIB_HERD_PATH}/src/board/${BOARD_CFG}/script.ld -L${LIB_PATH}
-LDLIB = -l:lib-herd.a
+CFLAGS += ${HAL_INCLUDE}
+LDFLAGS = -nostartfiles -T ${HAL_PATH}/src/hw/${HW_PATH}/script.ld -L${LIB_PATH}
+LDLIB = -l:HAL.a
 ELF2HEX = ${HERD_SCRIPTS}/elf2hex.py
 
-export PRJ_PATH TOOLCHAIN BOARD_CFG HW_CFG CC AR CFLAGS ELF2HEX
+export PRJ_PATH TOOLCHAIN HW_DES HW_NUM HW_SYS CC AR CFLAGS ELF2HEX
 
-include ${LIB_HERD_PATH}/src/board/${BOARD_CFG}/Makefile.in
-include ${LIB_HERD_PATH}/src/hw/${HW_CFG}/Makefile.in
+include ${HAL_PATH}/src/hw/${HW_PATH}/Makefile
 
 MAIN_LIST =	empty \
 						adt7420 \
@@ -41,21 +42,20 @@ MAIN_LIST =	empty \
 
 all: ${MAIN_LIST}
 
-lib-herd: build-dir
-	make -C ${LIB_HERD_PATH} all
-	cp ${LIB_HERD_PATH}/lib/${BOARD_CFG}/${HW_CFG}/lib-herd.a ${LIB_PATH}
+HAL: build-dir
+	make -C ${HAL_PATH} all
+	cp ${HAL_PATH}/lib/${HW_PATH}/HAL.a ${LIB_PATH}
 
-elf: lib-herd
-	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/board/${BOARD_CFG}/board.c -o ${OBJ_PATH}/board.o
-	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/board/${BOARD_CFG}/start.S -o ${OBJ_PATH}/start.o
-	${CC} ${CFLAGS} -c ${LIB_HERD_PATH}/src/board/${BOARD_CFG}/init.c -o ${OBJ_PATH}/init.o
+elf: HAL
+	${CC} ${CFLAGS} -c ${HAL_PATH}/src/hw/${HW_PATH}/start.S -o ${OBJ_PATH}/start.o
+	${CC} ${CFLAGS} -c ${HAL_PATH}/src/hw/${HW_PATH}/init.c -o ${OBJ_PATH}/init.o
+	${CC} ${CFLAGS} -c ${HAL_PATH}/src/hw/${HW_PATH}/hw.c -o ${OBJ_PATH}/hw.o
 
 ${MAIN_LIST}: elf
 	${CC} ${CFLAGS} -c src/main/$@.c -o ${OBJ_PATH}/main.o
-	${LD} ${LDFLAGS} ${OBJ_PATH}/*.o -o ${ELF_PATH}/$@_${SW_CFG}.elf ${LDLIB}
-	make hex-boot TOP_NAME=$@_${SW_CFG}
-	make hex-prom TOP_NAME=$@_${SW_CFG}
-	make elf-lst TOP_NAME=$@_${SW_CFG}
+	${LD} ${LDFLAGS} ${OBJ_PATH}/*.o -o ${ELF_PATH}/$@_${SW_NUM}.elf ${LDLIB}
+	make hex SW_NAME=$@_${SW_NUM}
+	make elf-lst SW_NAME=$@_${SW_NUM}
 
 build-dir:
 	mkdir -p ${LIB_PATH}
@@ -65,7 +65,7 @@ build-dir:
 	mkdir -p ${LST_PATH}
 
 clean:
-	make -C ${LIB_HERD_PATH} clean
+	make -C ${HAL_PATH} clean
 	rm -rf ${LIB_PATH}
 	rm -rf ${OBJ_PATH}
 	rm -rf ${ELF_PATH}
@@ -73,7 +73,7 @@ clean:
 	rm -rf ${LST_PATH}
 
 clean-all:
-	make -C ${LIB_HERD_PATH} clean-all
+	make -C ${HAL_PATH} clean-all
 	rm -rf lib/
 	rm -rf obj/
 	rm -rf elf/
