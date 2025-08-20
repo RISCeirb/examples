@@ -48,7 +48,7 @@ HAL: build-dir
 
 elf: HAL
 	${CC} ${CFLAGS} -D_LANG_S_ -c ${HAL_PATH}/src/hw/${HW_PATH}/start.S -o ${OBJ_PATH}/start.o
-	${CC} ${CFLAGS} -D_LANG_C_ -c ${HAL_PATH}/src/hw/${HW_PATH}/init.c -o ${OBJ_PATH}/init.o
+	${CC} ${CFLAGS} -fno-builtin -D_LANG_C_ -c ${HAL_PATH}/src/hw/${HW_PATH}/init.c -o ${OBJ_PATH}/init.o
 	${CC} ${CFLAGS} -D_LANG_C_ -c ${HAL_PATH}/src/hw/${HW_PATH}/hw.c -o ${OBJ_PATH}/hw.o
 
 ${MAIN_LIST}: elf
