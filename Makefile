@@ -34,6 +34,7 @@ include ${HAL_PATH}/src/hw/${HW_PATH}/Makefile
 
 MAIN_LIST =	empty \
 						adt7420 \
+						dma \
 						eth \
 						meuh \
 						scan7s \
